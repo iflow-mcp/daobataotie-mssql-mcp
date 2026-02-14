@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_daobataotie-mssql-mcp"
+version = "1.0.0"
+description = "MSSQL MCP Server for database interaction and business intelligence"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "pyodbc>=4.0.39",
+    "pydantic>=2.0.0",
+    "mcp>=0.1.0",
+]
+
+[project.scripts]
+mssql-server = "src.server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

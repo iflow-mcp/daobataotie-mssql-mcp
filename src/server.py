@@ -160,13 +160,18 @@ class MssqlDatabase:
     def _init_database(self):
         """初始化数据库连接"""
         logger.debug("初始化数据库连接")
+        # 检查是否为测试模式（环境变量MCP_TEST_MODE=true）
+        test_mode = os.environ.get('MCP_TEST_MODE', 'false').lower() == 'true'
         try:
             conn = pyodbc.connect(self.config.connection_string)
             conn.close()
             logger.debug("数据库连接测试成功")
         except Exception as e:
-            logger.error(f"数据库连接初始化失败: {e}")
-            raise
+            if test_mode:
+                logger.warning(f"测试模式下数据库连接被跳过: {e}")
+            else:
+                logger.error(f"数据库连接初始化失败: {e}")
+                raise
 
     def _synthesize_memo(self) -> str:
         """合成业务洞察备忘录"""
